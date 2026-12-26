@@ -80,6 +80,7 @@ export default function GallerySection() {
   const [activeIdx, setActiveIdx] = useState(1);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const touchStartX = useRef(null);
+  const lightboxTouchStartX = useRef(null);
 
   const goPrev = useCallback(() => {
     setActiveIdx((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
@@ -87,7 +88,24 @@ export default function GallerySection() {
 
   const goNext = useCallback(() => {
     setActiveIdx((prev) => (prev + 1) % SLIDES.length);
+  }, []);
 
+  const goLightboxPrev = useCallback(() => {
+    setLightboxIdx((prev) => {
+      if (prev === null) return null;
+      const next = (prev - 1 + SLIDES.length) % SLIDES.length;
+      setActiveIdx(next);
+      return next;
+    });
+  }, []);
+
+  const goLightboxNext = useCallback(() => {
+    setLightboxIdx((prev) => {
+      if (prev === null) return null;
+      const next = (prev + 1) % SLIDES.length;
+      setActiveIdx(next);
+      return next;
+    });
   }, []);
 
 
@@ -129,6 +147,21 @@ export default function GallerySection() {
     if (Math.abs(delta) > 45) {
       if (delta < 0) goNext();
       else goPrev();
+    }
+  }
+
+  function handleLightboxTouchStart(e) {
+    lightboxTouchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleLightboxTouchEnd(e) {
+    if (lightboxTouchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? lightboxTouchStartX.current;
+    const delta = endX - lightboxTouchStartX.current;
+    lightboxTouchStartX.current = null;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) goLightboxNext();
+      else goLightboxPrev();
     }
   }
 
@@ -262,25 +295,40 @@ export default function GallerySection() {
           </button>
         </div>
 
-        {/* Minimal Architectural Slide Progress & Controls */}
-        <div className="mt-8 pt-6 border-t border-[#C4A464]/20 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+        {/* Quick Thumbnail Strip & Controls */}
+        <div className="mt-8 pt-6 border-t border-[#C4A464]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div
+            className="flex items-center gap-2.5 overflow-x-auto py-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            role="tablist"
+            aria-label="Gallery thumbnails"
+          >
             {SLIDES.map((slide, idx) => {
               const active = idx === activeIdx;
               return (
                 <button
                   key={slide.id}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setActiveIdx(idx)}
                   aria-label={`Select ${slide.title}`}
-                  className={`h-[2px] border-0 cursor-pointer transition-all duration-300 ${active ? 'w-10 bg-[#C4A464]' : 'w-4 bg-[#F6F2EA]/25 hover:bg-[#F6F2EA]/55'
-                    }`}
-                />
+                  className={`relative shrink-0 w-16 h-11 sm:w-20 sm:h-14 rounded-[2px] overflow-hidden border transition-all duration-300 cursor-pointer p-0 ${
+                    active
+                      ? 'border-[#C4A464] ring-1 ring-[#C4A464]/70 opacity-100'
+                      : 'border-[#C4A464]/20 opacity-50 hover:opacity-90'
+                  }`}
+                >
+                  <img
+                    src={slide.src}
+                    alt={slide.tag}
+                    className="w-full h-full object-cover block"
+                  />
+                </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DEC48D]">
               {String(activeIdx + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
             </span>
@@ -327,7 +375,7 @@ export default function GallerySection() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setLightboxIdx((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+                goLightboxPrev();
               }}
               aria-label="Previous image in lightbox"
               className="fixed left-4 sm:left-7 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-[2px] bg-[#091B13]/90 hover:bg-[#C4A464] border border-[#C4A464]/50 text-[#F6F2EA] hover:text-[#07150F] flex items-center justify-center shadow-lg cursor-pointer transition-colors"
@@ -338,7 +386,7 @@ export default function GallerySection() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setLightboxIdx((prev) => (prev + 1) % SLIDES.length);
+                goLightboxNext();
               }}
               aria-label="Next image in lightbox"
               className="fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-[2px] bg-[#091B13]/90 hover:bg-[#C4A464] border border-[#C4A464]/50 text-[#F6F2EA] hover:text-[#07150F] flex items-center justify-center shadow-lg cursor-pointer transition-colors"
@@ -346,22 +394,56 @@ export default function GallerySection() {
               <ArrowRight className="w-4 h-4" />
             </button>
             <div
-              className="max-w-5xl max-h-[90vh] rounded-[3px] border border-[#C4A464]/45 overflow-hidden bg-[#07150F] shadow-2xl flex flex-col"
+              className="max-w-5xl w-full max-h-[92vh] rounded-[3px] border border-[#C4A464]/45 overflow-hidden bg-[#07150F] shadow-2xl flex flex-col select-none"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={handleLightboxTouchStart}
+              onTouchEnd={handleLightboxTouchEnd}
             >
               <img
                 src={zoomSlide.src}
                 alt={zoomSlide.title}
-                className="max-h-[78vh] w-auto max-w-full object-contain block mx-auto"
+                className="max-h-[65vh] w-auto max-w-full object-contain block mx-auto"
               />
               <div className="p-4 sm:px-6 bg-[#091B13] border-t border-[#C4A464]/25 text-[#FCFBF8] flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-serif font-normal text-lg">{zoomSlide.title}</div>
-                  <div className="text-xs text-[#D6D3CB]">{zoomSlide.subtitle}</div>
+                <div className="min-w-0">
+                  <div className="font-serif font-normal text-lg truncate">{zoomSlide.title}</div>
+                  <div className="text-xs text-[#D6D3CB] truncate">{zoomSlide.subtitle}</div>
                 </div>
-                <span className="px-3 py-1 rounded-[2px] border border-[#C4A464]/45 bg-[#07150F] text-[#DEC48D] text-[10.5px] uppercase tracking-[0.18em] font-semibold shrink-0">
-                  {zoomSlide.tag}
-                </span>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[#DEC48D]/85 tabular-nums">
+                    {String(lightboxIdx + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
+                  </span>
+                  <span className="px-3 py-1 rounded-[2px] border border-[#C4A464]/45 bg-[#07150F] text-[#DEC48D] text-[10.5px] uppercase tracking-[0.18em] font-semibold">
+                    {zoomSlide.tag}
+                  </span>
+                </div>
+              </div>
+              <div className="px-4 sm:px-6 py-3 bg-[#07150F] border-t border-[#C4A464]/20 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                {SLIDES.map((slide, idx) => {
+                  const active = idx === lightboxIdx;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => {
+                        setLightboxIdx(idx);
+                        setActiveIdx(idx);
+                      }}
+                      aria-label={`View ${slide.title}`}
+                      className={`shrink-0 w-14 h-10 sm:w-16 sm:h-11 rounded-[2px] overflow-hidden border transition-all duration-200 cursor-pointer p-0 ${
+                        active
+                          ? 'border-[#C4A464] ring-1 ring-[#C4A464]/60 opacity-100'
+                          : 'border-[#C4A464]/20 opacity-45 hover:opacity-90'
+                      }`}
+                    >
+                      <img
+                        src={slide.src}
+                        alt={slide.tag}
+                        className="w-full h-full object-cover block"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>,

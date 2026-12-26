@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import avenuePlotsImg from '../assets/avenue-plots.jpg';
 import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
 import { ArrowRight } from './ArrowIcons.jsx';
@@ -154,10 +155,14 @@ export default function WhyChooseAndSteps() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {STEPS.map((step) => (
-              <div
+            {STEPS.map((step, idx) => (
+              <motion.div
                 key={step.num}
-                className="border-t-2 border-[#0C2318]/20 hover:border-[#C4A464] pt-7 transition-colors"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: idx * 0.11, ease: [0.16, 1, 0.3, 1] }}
+                className="border-t-2 border-[#0C2318]/20 hover:border-[#C4A464] hover:-translate-y-1 pt-7 transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-5">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8E6F36]">
@@ -169,7 +174,7 @@ export default function WhyChooseAndSteps() {
                   {step.title}
                 </h3>
                 <p className="m-0 text-sm text-[#2A4A3B] leading-relaxed">{step.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

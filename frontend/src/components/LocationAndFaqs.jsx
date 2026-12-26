@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
 import { ArrowRight, ArrowUpRight } from './ArrowIcons.jsx';
 import SectionLeaves from './SectionLeaves.jsx';
 
+const SITE_COORDS = '12.6999525,77.8343962';
+
+const getDirectionsUrl = (placeName) =>
+  `https://www.google.com/maps/dir/?api=1&origin=${SITE_COORDS}&destination=${encodeURIComponent(
+    `${placeName}, Hosur, Tamil Nadu`
+  )}`;
+
 const NEARBY_CATEGORIES = [
   {
     num: '01',
+    filterLabel: 'Schools',
     title: 'Schools & Education',
     items: [
       { name: 'Hello Kids, Gokul Nagar', distance: '2.0 km', time: '6 min' },
@@ -16,6 +25,7 @@ const NEARBY_CATEGORIES = [
   },
   {
     num: '02',
+    filterLabel: 'Hospitals',
     title: 'Hospitals & Healthcare',
     items: [
       { name: 'Government Hospital, Hosur', distance: '2.4 km', time: '6 min' },
@@ -26,6 +36,7 @@ const NEARBY_CATEGORIES = [
   },
   {
     num: '03',
+    filterLabel: 'Transit',
     title: 'Transportation & Connectivity',
     items: [
       { name: 'Hosur Railway Station', distance: '4.6 km', time: '13 min' },
@@ -34,6 +45,7 @@ const NEARBY_CATEGORIES = [
   },
   {
     num: '04',
+    filterLabel: 'Shopping',
     title: 'Markets & Shopping',
     items: [
       { name: 'Uzhavar Sandhai', distance: '4.0 km', time: '11 min' },
@@ -76,6 +88,13 @@ const FAQS = [
 
 export default function LocationAndFaqs() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const totalPlaces = NEARBY_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+  const visibleCategories =
+    activeCategory === 'All'
+      ? NEARBY_CATEGORIES
+      : NEARBY_CATEGORIES.filter((cat) => cat.filterLabel === activeCategory);
 
   return (
     <>
@@ -123,7 +142,7 @@ export default function LocationAndFaqs() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="https://maps.app.goo.gl/En9Ck32r6c7cKgC17"
+                  href="https://maps.app.goo.gl/wqAFzcFwGxJ3Ep1WA"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#C4A464] hover:bg-[#d1b479] text-[#07150F] text-[11px] uppercase tracking-[0.16em] font-semibold no-underline transition-colors"
@@ -146,7 +165,7 @@ export default function LocationAndFaqs() {
             <div className="lg:col-span-7 min-h-[360px] lg:min-h-[430px] rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#ECE6DA]">
               <iframe
                 title="Green Hills Location Map — Gokul Nagar, Hosur"
-                src="https://www.google.com/maps?q=Gokul+Nagar,+Naligabetta+Agraharam,+Hosur,+Tamil+Nadu+635109&output=embed"
+                src="https://www.google.com/maps?q=12.6999525,77.8343962&z=15&output=embed"
                 className="w-full h-full border-0 min-h-[360px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -176,11 +195,56 @@ export default function LocationAndFaqs() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {NEARBY_CATEGORIES.map((group) => (
-                <div
+            {/* Filter Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
+              <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter nearby places">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === 'All'}
+                  onClick={() => setActiveCategory('All')}
+                  className={`px-4 py-2 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
+                    activeCategory === 'All'
+                      ? 'bg-[#091B13] text-[#FCFBF8] border-[#091B13]'
+                      : 'bg-[#FCFBF8] text-[#0C2318] border-[#0C2318]/15 hover:border-[#C4A464]'
+                  }`}
+                >
+                  All ({totalPlaces})
+                </button>
+                {NEARBY_CATEGORIES.map((cat) => {
+                  const isActive = activeCategory === cat.filterLabel;
+                  return (
+                    <button
+                      key={cat.filterLabel}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCategory(cat.filterLabel)}
+                      className={`px-4 py-2 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#091B13] text-[#FCFBF8] border-[#091B13]'
+                          : 'bg-[#FCFBF8] text-[#0C2318] border-[#0C2318]/15 hover:border-[#C4A464]'
+                      }`}
+                    >
+                      {cat.filterLabel} ({cat.items.length})
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="text-[11px] text-[#2A4A3B]/80">
+                Click any destination for live Google Maps directions from Green Hills
+              </span>
+            </div>
+
+            <div className={`grid gap-6 ${activeCategory === 'All' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+              {visibleCategories.map((group, groupIdx) => (
+                <motion.div
                   key={group.title}
-                  className="rounded-[3px] border border-[#0C2318]/15 bg-[#FCFBF8] overflow-hidden flex flex-col"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: groupIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-[3px] border border-[#0C2318]/15 bg-[#FCFBF8] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,35,24,0.06)] transition-all duration-300 overflow-hidden flex flex-col"
                 >
                   <div className="px-6 py-4 bg-[#091B13] text-[#FCFBF8] border-b border-[#C4A464]/35 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
@@ -192,31 +256,45 @@ export default function LocationAndFaqs() {
                       </h4>
                     </div>
                     <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DEC48D]/85">
-                      Drive Time
+                      Directions &amp; Drive Time
                     </span>
                   </div>
 
                   <div className="px-6 py-2 flex-1">
                     {group.items.map((item, idx) => (
-                      <div
+                      <a
                         key={item.name}
-                        className={`py-3.5 flex items-center justify-between gap-4 ${
+                        href={getDirectionsUrl(item.name)}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={`Get Google Maps directions from Green Hills to ${item.name}`}
+                        className={`group py-3.5 -mx-3 px-3 rounded-[2px] flex items-center justify-between gap-4 no-underline hover:bg-[#F6F2EA]/75 transition-colors ${
                           idx < group.items.length - 1 ? 'border-b border-[#0C2318]/10' : ''
                         }`}
                       >
-                        <span className="text-sm font-medium text-[#0C2318]">{item.name}</span>
-                        <div className="flex items-center gap-3 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-sm font-medium text-[#0C2318] group-hover:text-[#8E6F36] transition-colors truncate">
+                            {item.name}
+                          </span>
+                          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#8E6F36] opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                            Directions <ArrowUpRight />
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2.5 shrink-0">
                           <span className="text-xs font-medium text-[#2A4A3B] tabular-nums">
                             {item.distance}
                           </span>
-                          <span className="px-2.5 py-1 rounded-[2px] bg-[#F6F2EA] border border-[#C4A464]/40 text-[10.5px] font-semibold uppercase tracking-wider text-[#8E6F36] tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#F6F2EA] border border-[#C4A464]/40 group-hover:border-[#C4A464] text-[10.5px] font-semibold uppercase tracking-wider text-[#8E6F36] tabular-nums transition-colors">
                             {item.time}
+                            <span className="sm:hidden">
+                              <ArrowUpRight />
+                            </span>
                           </span>
                         </div>
-                      </div>
+                      </a>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

@@ -1,8 +1,10 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import heroEstateImg from '../assets/Twilight Clubhouse Amidst Planned Greenways.jpg.jpeg';
 import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
 import { ArrowUpRight } from './ArrowIcons.jsx';
 import SectionLeaves from './SectionLeaves.jsx';
+import AnimatedCounter from './AnimatedCounter.jsx';
 
 const SECONDARY_HIGHLIGHTS = [
   {
@@ -53,10 +55,14 @@ export default function KeyHighlightsSection() {
 
         {/* Architectural Feature Duo */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             href={SECTION_PATHS['master-plan']}
             onClick={(e) => navigateToSection(e, 'master-plan')}
-            className="group relative no-underline rounded-[3px] p-9 sm:p-12 bg-[#FCFBF8] text-[#0C2318] border border-[#0C2318]/15 hover:border-[#C4A464] flex flex-col justify-between transition-colors"
+            className="group relative no-underline rounded-[3px] p-9 sm:p-12 bg-[#FCFBF8] text-[#0C2318] border border-[#0C2318]/15 hover:border-[#C4A464] hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(12,35,24,0.08)] flex flex-col justify-between transition-all duration-300"
           >
             <div className="absolute top-0 inset-x-0 h-[2px] bg-[#C4A464]" aria-hidden="true" />
             <div className="flex items-center justify-between gap-2 mb-10">
@@ -69,18 +75,22 @@ export default function KeyHighlightsSection() {
             </div>
             <div>
               <div className="font-serif font-normal text-5xl sm:text-6xl text-[#0C2318] leading-none mb-3 tracking-tight">
-                50 Acres
+                <AnimatedCounter target={50} /> Acres
               </div>
               <p className="m-0 text-sm text-[#2A4A3B] leading-relaxed">
                 A thoughtfully planned residential development spread across 50 acres.
               </p>
             </div>
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             href={SECTION_PATHS['master-plan']}
             onClick={(e) => navigateToSection(e, 'master-plan')}
-            className="group relative overflow-hidden no-underline rounded-[3px] p-9 sm:p-12 bg-[#091B13] text-[#FCFBF8] border border-[#C4A464]/40 hover:border-[#C4A464] flex flex-col justify-between transition-colors"
+            className="group relative overflow-hidden no-underline rounded-[3px] p-9 sm:p-12 bg-[#091B13] text-[#FCFBF8] border border-[#C4A464]/40 hover:border-[#C4A464] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(7,21,15,0.22)] flex flex-col justify-between transition-all duration-300"
           >
             <img
               src={heroEstateImg}
@@ -98,20 +108,24 @@ export default function KeyHighlightsSection() {
             </div>
             <div className="relative z-10">
               <div className="font-serif font-normal text-5xl sm:text-6xl text-[#FCFBF8] leading-none mb-3 tracking-tight">
-                928 Plots
+                <AnimatedCounter target={928} /> Plots
               </div>
               <p className="m-0 text-sm text-[#D6D3CB] leading-relaxed">
                 A planned collection of 928 residential plots within the development.
               </p>
             </div>
-          </a>
+          </motion.a>
         </div>
 
         {/* Open Hairline Architectural Ledger */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[#0C2318]/20">
           {SECONDARY_HIGHLIGHTS.map((item, idx) => (
-            <a
+            <motion.a
               key={item.num}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               href={SECTION_PATHS[item.targetId]}
               onClick={(e) => navigateToSection(e, item.targetId)}
               className={`group block no-underline py-7 sm:px-6 lg:first:pl-0 lg:last:pr-0 hover:bg-[#FCFBF8]/60 transition-colors border-[#0C2318]/15 ${idx === 1
@@ -132,7 +146,7 @@ export default function KeyHighlightsSection() {
               <p className="m-0 text-xs sm:text-[13px] leading-relaxed text-[#2A4A3B]">
                 {item.label}
               </p>
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>

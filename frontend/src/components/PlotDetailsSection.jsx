@@ -1,6 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from './ArrowIcons.jsx';
 import SectionLeaves from './SectionLeaves.jsx';
+import AnimatedCounter from './AnimatedCounter.jsx';
 
 const PLOT_DISTRIBUTION = [
   { category: 'Regular Plots', count: 525, note: 'Standard residential plot layouts' },
@@ -57,7 +59,9 @@ export default function PlotDetailsSection({ onOpenEnquire }) {
             </p>
 
             <div className="border-t border-[#0C2318]/15 pt-5 flex items-baseline gap-4">
-              <span className="font-serif font-normal text-4xl text-[#0C2318]">928</span>
+              <span className="font-serif font-normal text-4xl text-[#0C2318]">
+                <AnimatedCounter target={928} />
+              </span>
               <span className="text-xs uppercase tracking-[0.18em] text-[#8E6F36]">
                 Total Residential Plots Across 50 Acres
               </span>
@@ -75,10 +79,17 @@ export default function PlotDetailsSection({ onOpenEnquire }) {
             </div>
 
             <div className="bg-[#FCFBF8]">
-              {PLOT_DISTRIBUTION.map((row) => {
+              {PLOT_DISTRIBUTION.map((row, idx) => {
                 const pct = Math.round((row.count / 928) * 100);
                 return (
-                  <div key={row.category} className="px-6 py-5 border-b border-[#0C2318]/10 hover:bg-[#F6F2EA]/60 transition-colors">
+                  <motion.div
+                    key={row.category}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="px-6 py-5 border-b border-[#0C2318]/10 hover:bg-[#F6F2EA]/60 transition-colors"
+                  >
                     <div className="flex items-center justify-between gap-4 mb-2.5">
                       <div>
                         <div className="font-semibold text-sm sm:text-base text-[#0C2318]">
@@ -88,7 +99,7 @@ export default function PlotDetailsSection({ onOpenEnquire }) {
                       </div>
                       <div className="text-right">
                         <div className="font-serif font-normal text-2xl sm:text-3xl text-[#0C2318] tabular-nums leading-none">
-                          {row.count}
+                          <AnimatedCounter target={row.count} duration={0.95} />
                         </div>
                         <div className="text-[10px] font-semibold uppercase tracking-wider text-[#8E6F36] mt-1">
                           {pct}%
@@ -96,12 +107,15 @@ export default function PlotDetailsSection({ onOpenEnquire }) {
                       </div>
                     </div>
                     <div className="h-[2px] w-full bg-[#0C2318]/10 overflow-hidden">
-                      <div
+                      <motion.div
                         className="h-full bg-[#C4A464]"
-                        style={{ width: `${pct}%` }}
+                        initial={{ width: '0%' }}
+                        whileInView={{ width: `${pct}%` }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.9, delay: 0.12 + idx * 0.09, ease: [0.16, 1, 0.3, 1] }}
                       />
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
               <div className="px-6 py-5 bg-[#091B13] text-[#FCFBF8] flex items-center justify-between gap-4 border-t border-[#C4A464]/40">

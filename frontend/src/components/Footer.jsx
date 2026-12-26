@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import spbLogo from '../assets/spb logo.png';
 import footerHillsImg from '../assets/footer/lush-green-rolling-hills-landscape.png';
 import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
@@ -22,7 +23,13 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#F6F2EA] via-[#F2ECE0] to-[#EAE5D8] text-[#0C2318] border-t border-[#0C2318]/10">
       {/* Top Editorial Directory */}
-      <div className="relative z-20 max-w-[1320px] mx-auto px-5 sm:px-8 pt-16 pb-4">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-20 max-w-[1320px] mx-auto px-5 sm:px-8 pt-16 pb-4"
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
           {/* Brand Column */}
           <div className="lg:col-span-4">
@@ -114,7 +121,7 @@ export default function Footer() {
                 <ArrowRight />
               </a>
               <a
-                href="https://maps.app.goo.gl/En9Ck32r6c7cKgC17"
+                href="https://maps.app.goo.gl/wqAFzcFwGxJ3Ep1WA"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2318] hover:text-[#8E6F36] no-underline transition-colors"
@@ -125,24 +132,32 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Signature Layered Wordmark + Rolling Hills Cutout */}
       <div className="relative w-full max-h-[240px] sm:max-h-[360px] lg:max-h-[450px] overflow-hidden select-none">
         <div className="relative w-full -mt-[13%] pointer-events-none">
-          <div
+          <motion.div
             aria-hidden="true"
+            initial={{ y: 135, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.45 }}
+            transition={{ duration: 1.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             className="absolute inset-x-0 top-[25%] sm:top-[25.5%] z-10 flex justify-center px-4"
           >
             <span className="font-serif font-semibold tracking-[-0.025em] leading-[0.88] text-[clamp(48px,11.8vw,175px)] text-[#0C2318] whitespace-nowrap">
               Green Hills
             </span>
-          </div>
+          </motion.div>
 
-          <img
+          <motion.img
             src={footerHillsImg}
             alt=""
             aria-hidden="true"
+            initial={{ y: 30, opacity: 0.85 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 1.4, ease: [0.25, 0.1, 0.25, 1] }}
             className="relative z-20 w-full h-auto block"
           />
         </div>

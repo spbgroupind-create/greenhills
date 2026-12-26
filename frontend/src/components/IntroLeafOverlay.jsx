@@ -178,7 +178,7 @@ export default function IntroLeafOverlay({ onComplete }) {
 
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 2200);
+    }, 2600);
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setVisible(false);
@@ -204,7 +204,7 @@ export default function IntroLeafOverlay({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 1.45, ease: [0.4, 0, 0.2, 1] },
           }}
           onClick={handleDismiss}
           role="dialog"
@@ -247,10 +247,10 @@ export default function IntroLeafOverlay({ onComplete }) {
               exit={{
                 x: leaf.exitX,
                 y: leaf.exitY,
-                rotate: leaf.midRotate + 22,
-                scale: 1.08,
+                rotate: leaf.midRotate + 14,
+                scale: 1.05,
                 opacity: 0,
-                transition: { duration: 0.82, ease: [0.22, 1, 0.36, 1] },
+                transition: { duration: 1.35, ease: [0.33, 1, 0.68, 1] },
               }}
               transition={{
                 duration: 2.6,
@@ -271,10 +271,10 @@ export default function IntroLeafOverlay({ onComplete }) {
           <motion.div
             className="relative z-10 text-center px-6"
             exit={{
-              scale: 1.06,
+              scale: 1.03,
               opacity: 0,
-              y: -14,
-              transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
+              y: -8,
+              transition: { duration: 1.15, ease: [0.4, 0, 0.2, 1] },
             }}
           >
             <motion.div
