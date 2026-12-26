@@ -4,7 +4,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Unused >80MB source renders & >100MB video (exceeds GitHub 100MB limit)
+# Unused >80MB source renders (exceeds GitHub 100MB limit)
 frontend/src/assets/FINAL GATE RENDER 1.jpg
 frontend/src/assets/FINAL GATE RENDER.jpg
-frontend/public/walkthrough.mp4
