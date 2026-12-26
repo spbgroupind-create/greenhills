@@ -121,7 +121,7 @@ export default function Footer() {
                 <ArrowRight />
               </a>
               <a
-                href="https://maps.app.goo.gl/wqAFzcFwGxJ3Ep1WA"
+                href="https://maps.app.goo.gl/j8RZSpABM6T2kXae6"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2318] hover:text-[#8E6F36] no-underline transition-colors"

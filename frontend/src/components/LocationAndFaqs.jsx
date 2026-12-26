@@ -142,7 +142,7 @@ export default function LocationAndFaqs() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="https://maps.app.goo.gl/wqAFzcFwGxJ3Ep1WA"
+                  href="https://maps.app.goo.gl/j8RZSpABM6T2kXae6"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#C4A464] hover:bg-[#d1b479] text-[#07150F] text-[11px] uppercase tracking-[0.16em] font-semibold no-underline transition-colors"
@@ -165,7 +165,7 @@ export default function LocationAndFaqs() {
             <div className="lg:col-span-7 min-h-[360px] lg:min-h-[430px] rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#ECE6DA]">
               <iframe
                 title="Green Hills Location Map — Gokul Nagar, Hosur"
-                src="https://www.google.com/maps?q=12.6999525,77.8343962&z=15&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.8!2d77.8343962!3d12.6999525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae7b3e4d39c507%3A0x4f7eaacfdff7ebf7!2sGreen%20Hills%20-%20Premium%20Villa%20Plots!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                 className="w-full h-full border-0 min-h-[360px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
