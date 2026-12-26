@@ -1,0 +1,7 @@
+node_modules/
+**/node_modules/
+backend/
+frontend/dist/
+frontend/src/assets/FINAL GATE RENDER 1.jpg
+frontend/src/assets/FINAL GATE RENDER.jpg
+.git/
