@@ -1,0 +1,276 @@
+import React, { useState } from 'react';
+import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
+import { ArrowRight, ArrowUpRight } from './ArrowIcons.jsx';
+import SectionLeaves from './SectionLeaves.jsx';
+
+const NEARBY_CATEGORIES = [
+  {
+    num: '01',
+    title: 'Schools & Education',
+    items: [
+      { name: 'Hello Kids, Gokul Nagar', distance: '2.0 km', time: '6 min' },
+      { name: 'Sri Chaitanya School', distance: '5.3 km', time: '14 min' },
+      { name: 'Natural Nursery & Primary School', distance: '7.6 km', time: '16 min' },
+      { name: 'The Ashok Leyland School', distance: '10.3 km', time: '26 min' },
+    ],
+  },
+  {
+    num: '02',
+    title: 'Hospitals & Healthcare',
+    items: [
+      { name: 'Government Hospital, Hosur', distance: '2.4 km', time: '6 min' },
+      { name: 'Kauvery Hospital', distance: '4.5 km', time: '12 min' },
+      { name: 'Gunam Super Speciality Hospital', distance: '4.6 km', time: '12 min' },
+      { name: 'Malar Hospital', distance: '5.3 km', time: '15 min' },
+    ],
+  },
+  {
+    num: '03',
+    title: 'Transportation & Connectivity',
+    items: [
+      { name: 'Hosur Railway Station', distance: '4.6 km', time: '13 min' },
+      { name: 'Hosur Main Bus Stand', distance: '6.5 km', time: '14 min' },
+    ],
+  },
+  {
+    num: '04',
+    title: 'Markets & Shopping',
+    items: [
+      { name: 'Uzhavar Sandhai', distance: '4.0 km', time: '11 min' },
+      { name: 'M.G.R Marketplace', distance: '4.5 km', time: '13 min' },
+      { name: 'Smart Bazaar', distance: '7.0 km', time: '15 min' },
+    ],
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. Where is Green Hills located?',
+    a: 'Green Hills is located at Gokul Nagar, Naligabetta Agraharam, Hosur, Tamil Nadu 635109.',
+  },
+  {
+    q: '2. What is the total area of the Green Hills project?',
+    a: 'Green Hills spans approximately 50 acres.',
+  },
+  {
+    q: '3. How many residential plots are available in Green Hills?',
+    a: 'The project plans to have 928 residential plots.',
+  },
+  {
+    q: '4. What amenities are planned at Green Hills?',
+    a: "The planned amenities include parks, walking trails, a children's play park, plantation areas, community gathering spaces, sports courts, an open gym, a meditation ground, a clubhouse, indoor games, a yoga pavilion and a cricket net.",
+  },
+  {
+    q: '5. Does Green Hills have a clubhouse?',
+    a: 'Yes. Green Hills includes one planned clubhouse as part of its residential amenities.',
+  },
+  {
+    q: '6. How can I visit the Green Hills project site?',
+    a: 'You can contact our team through the enquiry form to request project details and arrange a site visit.',
+  },
+  {
+    q: '7. How can I get the Green Hills brochure?',
+    a: 'Submit your contact details through the website enquiry form to request the Green Hills project brochure.',
+  },
+];
+
+export default function LocationAndFaqs() {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  return (
+    <>
+      <section id="loc" className="bg-[#F6F2EA] px-5 sm:px-8 py-16 sm:py-20">
+        <div className="max-w-[1320px] mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="m-0 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8E6F36]">
+                <span className="w-7 h-[1px] bg-[#C4A464]" aria-hidden="true" />
+                <span>Project Location</span>
+              </p>
+              <h2 className="m-0 mt-2 text-[#0C2318]">
+                A place to begin your next chapter in Hosur.
+              </h2>
+            </div>
+            <p className="m-0 text-xs uppercase tracking-[0.18em] text-[#8E6F36] font-semibold">
+              Naligabetta Agraharam · Hosur
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Official Project Address & Actions */}
+            <div className="lg:col-span-5 bg-[#091B13] text-[#F6F2EA] rounded-[3px] p-8 sm:p-10 border border-[#C4A464]/40 flex flex-col justify-between">
+              <div>
+                <span className="block text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#DEC48D] mb-4">
+                  Hosur, Tamil Nadu
+                </span>
+                <h3 className="font-serif font-normal text-3xl text-[#FCFBF8] m-0 mb-3">
+                  Green Hills Site Address
+                </h3>
+                <p className="text-sm text-[#D6D3CB] leading-relaxed mb-7">
+                  Location plays an important role when choosing a place to build your future home.
+                  Explore the project location and plan a visit to experience the site for yourself.
+                </p>
+
+                <div className="border-y border-[#C4A464]/25 py-5">
+                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#DEC48D] mb-2">
+                    Project Address
+                  </div>
+                  <div className="text-sm font-medium text-[#FCFBF8] leading-relaxed">
+                    Gokul Nagar, Naligabetta Agraharam, Hosur, Tamil Nadu – 635109.
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="https://maps.app.goo.gl/En9Ck32r6c7cKgC17"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#C4A464] hover:bg-[#d1b479] text-[#07150F] text-[11px] uppercase tracking-[0.16em] font-semibold no-underline transition-colors"
+                >
+                  <span>View Google Maps</span>
+                  <ArrowUpRight />
+                </a>
+                <a
+                  href={SECTION_PATHS.contact}
+                  onClick={(e) => navigateToSection(e, 'contact')}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-transparent hover:bg-white/10 text-[#F6F2EA] border border-[#C4A464]/50 text-[11px] uppercase tracking-[0.16em] font-semibold no-underline transition-colors"
+                >
+                  <span>Plan Your Site Visit</span>
+                  <ArrowRight />
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Embedded Google Map */}
+            <div className="lg:col-span-7 min-h-[360px] lg:min-h-[430px] rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#ECE6DA]">
+              <iframe
+                title="Green Hills Location Map — Gokul Nagar, Hosur"
+                src="https://www.google.com/maps?q=Gokul+Nagar,+Naligabetta+Agraharam,+Hosur,+Tamil+Nadu+635109&output=embed"
+                className="w-full h-full border-0 min-h-[360px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+
+          {/* Nearby Essentials & Drive-Time Ledger */}
+          <div className="mt-14 pt-12 border-t border-[#0C2318]/15">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+              <div className="max-w-2xl">
+                <p className="m-0 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8E6F36]">
+                  <span className="w-7 h-[1px] bg-[#C4A464]" aria-hidden="true" />
+                  <span>Location Advantage</span>
+                </p>
+                <h3 className="m-0 mt-2 mb-3 font-serif font-normal text-3xl sm:text-4xl text-[#0C2318] leading-tight">
+                  Everything you need, just a drive away.
+                </h3>
+                <p className="m-0 text-sm text-[#2A4A3B] leading-relaxed">
+                  A convenient location makes everyday life that much easier. Green Hills places
+                  you in Gokul Nagar, Hosur, with easy access to educational institutions,
+                  healthcare facilities, shopping destinations and public transport.
+                </p>
+              </div>
+              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E6F36] lg:text-right shrink-0">
+                Everyday Essentials Within Reach
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {NEARBY_CATEGORIES.map((group) => (
+                <div
+                  key={group.title}
+                  className="rounded-[3px] border border-[#0C2318]/15 bg-[#FCFBF8] overflow-hidden flex flex-col"
+                >
+                  <div className="px-6 py-4 bg-[#091B13] text-[#FCFBF8] border-b border-[#C4A464]/35 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[10.5px] font-semibold tracking-[0.2em] text-[#C4A464]">
+                        {group.num}
+                      </span>
+                      <h4 className="m-0 font-serif font-normal text-xl text-[#FCFBF8]">
+                        {group.title}
+                      </h4>
+                    </div>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DEC48D]/85">
+                      Drive Time
+                    </span>
+                  </div>
+
+                  <div className="px-6 py-2 flex-1">
+                    {group.items.map((item, idx) => (
+                      <div
+                        key={item.name}
+                        className={`py-3.5 flex items-center justify-between gap-4 ${
+                          idx < group.items.length - 1 ? 'border-b border-[#0C2318]/10' : ''
+                        }`}
+                      >
+                        <span className="text-sm font-medium text-[#0C2318]">{item.name}</span>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <span className="text-xs font-medium text-[#2A4A3B] tabular-nums">
+                            {item.distance}
+                          </span>
+                          <span className="px-2.5 py-1 rounded-[2px] bg-[#F6F2EA] border border-[#C4A464]/40 text-[10.5px] font-semibold uppercase tracking-wider text-[#8E6F36] tabular-nums">
+                            {item.time}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faqs" className="relative overflow-hidden bg-[#FCFBF8] px-5 sm:px-8 py-16 sm:py-20 border-t border-[#0C2318]/10">
+        <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 relative">
+            <SectionLeaves preset="faqs-bottom-left" />
+            <p className="m-0 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8E6F36]">
+              <span className="w-7 h-[1px] bg-[#C4A464]" aria-hidden="true" />
+              <span>Common Questions</span>
+            </p>
+            <h2 className="m-0 mt-2 mb-4 text-[#0C2318]">
+              Everything you need to know about Green Hills.
+            </h2>
+            <p className="text-sm text-[#2A4A3B] leading-relaxed">
+              Clear answers to common questions about the layout, amenities, site visits, and
+              brochure requests.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 border-t border-[#0C2318]/20 divide-y divide-[#0C2318]/15">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-6 py-5 px-2 text-left font-medium text-base text-[#0C2318] hover:text-[#8E6F36] cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <span>{item.q}</span>
+                    <span
+                      className={`text-xl font-light text-[#8E6F36] shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="px-2 pb-6 pt-1 text-sm text-[#2A4A3B] leading-relaxed max-w-2xl">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

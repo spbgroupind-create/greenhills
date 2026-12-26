@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F6F2EA;
+    color: #0C2318;
+    font-family: 'Parkinsans', system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #C4A464;
+    color: #07150F;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(34px, 4.2vw, 54px) !important;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulseGold {
+  0% {
+    box-shadow: 0 0 0 0 rgba(196, 164, 100, 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px rgba(196, 164, 100, 0);
+  }
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Step cards sit on a balanced baseline grid with clean alignment */
+
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    animation: rise 0.5s ease both;
+  }
+
+  .run {
+    animation: run 30s linear infinite;
+  }
+
+  .pop {
+    animation: pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .shine-gold {
+    animation: pulseGold 2.4s infinite;
+  }
+
+  article,
+  button,
+  a,
+  [data-picture-slot] {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+  }
+}

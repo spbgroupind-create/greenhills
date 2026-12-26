@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS price_list_leads (
+  id SERIAL PRIMARY KEY,
+  phone VARCHAR(20) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS site_visit_inquiries (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160),
+  phone VARCHAR(20) NOT NULL,
+  location VARCHAR(160),
+  message TEXT,
+  source VARCHAR(40) NOT NULL DEFAULT 'website',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE site_visit_inquiries
+  ADD COLUMN IF NOT EXISTS source VARCHAR(40) NOT NULL DEFAULT 'website';
