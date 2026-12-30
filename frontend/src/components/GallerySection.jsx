@@ -70,6 +70,19 @@ const SLIDES = [
   },
 ];
 
+function formatTitleText(text) {
+  if (!text.includes('&')) return text;
+  const parts = text.split('&');
+  return parts.map((part, idx) => (
+    <React.Fragment key={idx}>
+      {part}
+      {idx < parts.length - 1 && (
+        <span className="font-sans font-normal text-[0.85em]">&amp;</span>
+      )}
+    </React.Fragment>
+  ));
+}
+
 function getCircularOffset(index, activeIndex, total) {
   let diff = (index - activeIndex + total) % total;
   if (diff > total / 2) diff -= total;
@@ -261,7 +274,7 @@ export default function GallerySection() {
                         {slide.tag}
                       </span>
                       <h3 className="font-serif font-normal text-2xl sm:text-3xl m-0 leading-tight text-[#FCFBF8]">
-                        {slide.title}
+                        {formatTitleText(slide.title)}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#D6D3CB] mt-1.5 m-0 line-clamp-2">
                         {slide.subtitle}
@@ -406,7 +419,9 @@ export default function GallerySection() {
               />
               <div className="p-4 sm:px-6 bg-[#091B13] border-t border-[#C4A464]/25 text-[#FCFBF8] flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-serif font-normal text-lg truncate">{zoomSlide.title}</div>
+                  <div className="font-serif font-normal text-lg truncate">
+                    {formatTitleText(zoomSlide.title)}
+                  </div>
                   <div className="text-xs text-[#D6D3CB] truncate">{zoomSlide.subtitle}</div>
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">

@@ -141,7 +141,15 @@ export default function KeyHighlightsSection() {
                 {item.num}
               </span>
               <h3 className="m-0 mb-2 font-serif font-normal text-2xl text-[#0C2318] group-hover:text-[#8E6F36] leading-tight transition-colors">
-                {item.value}
+                {item.value.includes('&') ? (
+                  <>
+                    {item.value.split('&')[0]}
+                    <span className="font-sans font-normal text-[0.85em]">&amp;</span>
+                    {item.value.split('&')[1]}
+                  </>
+                ) : (
+                  item.value
+                )}
               </h3>
               <p className="m-0 text-xs sm:text-[13px] leading-relaxed text-[#2A4A3B]">
                 {item.label}
