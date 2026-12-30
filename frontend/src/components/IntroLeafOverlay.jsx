@@ -173,9 +173,6 @@ export default function IntroLeafOverlay({ onComplete }) {
       return undefined;
     }
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const timer = window.setTimeout(() => {
       setVisible(false);
     }, 2600);
@@ -188,7 +185,6 @@ export default function IntroLeafOverlay({ onComplete }) {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
     };
   }, [prefersReduced, onComplete]);
 
@@ -213,6 +209,7 @@ export default function IntroLeafOverlay({ onComplete }) {
           style={{
             background:
               'radial-gradient(circle at 50% 45%, #FCFBF8 0%, #F6F2EA 58%, #E9E1D2 100%)',
+            willChange: 'opacity',
           }}
         >
           {/* Soft Breathing Sunlit Mist */}

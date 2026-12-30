@@ -105,3 +105,46 @@
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
   }
 }
+
+/* Custom Editorial Gold & Forest Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 164, 100, 0.72) #F6F2EA;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F2EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(196, 164, 100, 0.75);
+  border-radius: 9999px;
+  border: 2px solid #F6F2EA;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #091B13;
+}
+
+.gh-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gh-scrollbar::-webkit-scrollbar-track {
+  background: #FCFBF8;
+}
+
+.gh-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(196, 164, 100, 0.78);
+  border-radius: 9999px;
+  border: none;
+}
+
+.gh-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #091B13;
+}

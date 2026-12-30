@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import clubhouseExterior from '../assets/clubhouse-exterior.jpg';
 import SectionLeaves from './SectionLeaves.jsx';
 import parksImg from '../assets/images/park-path-with-benches-lined-by-trees.jpg';
@@ -153,6 +154,13 @@ const SPECS = [
 
 export default function AboutAmenitiesAndSpecs() {
   const [activeAmenity, setActiveAmenity] = useState(AMENITIES[0]);
+  const previewRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: previewRef,
+    offset: ['start end', 'end start'],
+  });
+  const previewImgY = useTransform(scrollYProgress, [0, 1], [-55, 55]);
 
   return (
     <>
@@ -211,22 +219,27 @@ export default function AboutAmenitiesAndSpecs() {
               })}
             </div>
 
-            {/* Right: Architectural Full-Height Preview */}
-            <div className="lg:col-span-6">
+            {/* Right: Architectural Full-Height Preview with Scroll Parallax */}
+            <div ref={previewRef} className="lg:col-span-6">
               <div className="relative h-[400px] sm:h-[440px] lg:h-full min-h-[440px] rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#091B13]">
-                {AMENITIES.map((item) => {
-                  const isActive = activeAmenity.label === item.label;
-                  return (
-                    <img
-                      key={item.label}
-                      src={item.image}
-                      alt={item.label}
-                      decoding="async"
-                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                        }`}
-                    />
-                  );
-                })}
+                <motion.div
+                  style={{ y: previewImgY, scale: 1.28 }}
+                  className="absolute inset-0 will-change-transform"
+                >
+                  {AMENITIES.map((item) => {
+                    const isActive = activeAmenity.label === item.label;
+                    return (
+                      <img
+                        key={item.label}
+                        src={item.image}
+                        alt={item.label}
+                        decoding="async"
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                          }`}
+                      />
+                    );
+                  })}
+                </motion.div>
                 <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#07150F]/90 via-[#07150F]/25 to-transparent pointer-events-none" />
                 <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8 z-30 border-t border-[#C4A464]/50 pt-5">
                   <span className="block text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#DEC48D] mb-1.5">

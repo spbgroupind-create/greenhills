@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import officialMasterplanImg from '../assets/official-masterplan.png';
 import { ArrowRight, ArrowUpRight } from './ArrowIcons.jsx';
 import SectionLeaves from './SectionLeaves.jsx';
@@ -19,6 +20,14 @@ export default function MasterPlanSection({ onOpenEnquire }) {
 
   const modalViewportRef = useRef(null);
   const modalDragRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const showcaseRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: showcaseRef,
+    offset: ['start end', 'end start'],
+  });
+  const blueprintParallaxY = useTransform(scrollYProgress, [0, 1], [-45, 45]);
+  const blueprintParallaxScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.96, 1.02, 0.97]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -102,7 +111,7 @@ export default function MasterPlanSection({ onOpenEnquire }) {
         </div>
 
         {/* Interactive Split Architectural Master Plan Showcase */}
-        <div className="rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#FCFBF8]">
+        <div ref={showcaseRef} className="rounded-[3px] overflow-hidden border border-[#0C2318]/20 bg-[#FCFBF8]">
           <div className="px-6 py-4 bg-[#FCFBF8] border-b border-[#0C2318]/15 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="px-3 py-1 rounded-[2px] bg-[#091B13] text-[#DEC48D] text-[10px] font-semibold uppercase tracking-[0.2em]">
@@ -201,7 +210,10 @@ export default function MasterPlanSection({ onOpenEnquire }) {
                 : 'cursor-zoom-in'
                 }`}
             >
-              <div className="aspect-[4764/6736] h-[440px] sm:h-[560px] max-w-full rounded-[2px] bg-white border border-[#0C2318]/15 shadow-[0_12px_36px_rgba(12,35,24,0.08)] flex items-center justify-center overflow-hidden p-2">
+              <motion.div
+                style={zoom === 1 ? { y: blueprintParallaxY, scale: blueprintParallaxScale } : undefined}
+                className="aspect-[4764/6736] h-[440px] sm:h-[560px] max-w-full rounded-[2px] bg-white border border-[#0C2318]/15 shadow-[0_12px_36px_rgba(12,35,24,0.08)] flex items-center justify-center overflow-hidden p-2 will-change-transform"
+              >
                 <img
                   src={officialMasterplanImg}
                   alt="Green Hills Official 928 Plots Master Plan"
@@ -213,7 +225,7 @@ export default function MasterPlanSection({ onOpenEnquire }) {
                   }}
                   className="w-full h-full object-contain block pointer-events-none"
                 />
-              </div>
+              </motion.div>
             </div>
 
             {/* Right: Architectural Master Plan Key & Actions */}

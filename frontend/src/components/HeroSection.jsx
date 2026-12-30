@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import gateRenderWide from '../assets/gate-render-1.jpg';
 import clubhouseExterior from '../assets/clubhouse-exterior.jpg';
 import heroEstateImg from '../assets/Twilight Clubhouse Amidst Planned Greenways.jpg.jpeg';
@@ -22,6 +22,16 @@ const HERO_LEDGER = [
 export default function HeroSection({ onOpenEnquire, introDone = true }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const heroRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const textParallaxOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.28]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -39,13 +49,17 @@ export default function HeroSection({ onOpenEnquire, introDone = true }) {
 
   return (
     <section
+      ref={heroRef}
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setMouseOffset({ x: 0, y: 0 })}
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#091B13] pt-20 sm:pt-24"
     >
-      {/* Full-Bleed Edge-to-Edge Architectural Slideshow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* Full-Bleed Edge-to-Edge Architectural Slideshow with Scroll Parallax */}
+      <motion.div
+        style={{ y: bgParallaxY, scale: bgParallaxScale }}
+        className="absolute inset-0 pointer-events-none overflow-hidden will-change-transform"
+      >
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = activeIdx === idx;
           return (
@@ -83,10 +97,13 @@ export default function HeroSection({ onOpenEnquire, introDone = true }) {
               'linear-gradient(0deg, rgba(6,20,13,0.45) 0%, rgba(6,20,13,0.18) 25%, rgba(6,20,13,0) 50%)',
           }}
         />
-      </div>
+      </motion.div>
 
       {/* Editorial Left Architectural Title Block */}
-      <div className="relative z-10 w-full px-5 sm:px-8 my-auto py-5 sm:py-7">
+      <motion.div
+        style={{ y: textParallaxY, opacity: textParallaxOpacity }}
+        className="relative z-10 w-full px-5 sm:px-8 my-auto py-5 sm:py-7 will-change-transform"
+      >
         <div className="max-w-[1320px] mx-auto">
           <div className="max-w-3xl text-[#F6F2EA]">
             <motion.p
@@ -173,7 +190,7 @@ export default function HeroSection({ onOpenEnquire, introDone = true }) {
             </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom Edge-to-Edge Architectural Ledger & Slide Selector */}
       <div className="relative z-10 border-t border-[#F6F2EA]/20 bg-[#091B13]/35 backdrop-blur-md">

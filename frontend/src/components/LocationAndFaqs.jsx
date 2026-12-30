@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
 import { navigateToSection, SECTION_PATHS } from '../utils/navigation.js';
 import { ArrowRight, ArrowUpRight } from './ArrowIcons.jsx';
+import ConnectivityMap from './ConnectivityMap.jsx';
 import SectionLeaves from './SectionLeaves.jsx';
 
 const SITE_COORDS = '12.6999525,77.8343962';
@@ -17,10 +17,10 @@ const NEARBY_CATEGORIES = [
     filterLabel: 'Schools',
     title: 'Schools & Education',
     items: [
-      { name: 'Hello Kids, Gokul Nagar', distance: '2.0 km', time: '6 min' },
-      { name: 'Sri Chaitanya School', distance: '5.3 km', time: '14 min' },
-      { name: 'Natural Nursery & Primary School', distance: '7.6 km', time: '16 min' },
-      { name: 'The Ashok Leyland School', distance: '10.3 km', time: '26 min' },
+      { name: 'Hello Kids, Gokul Nagar', distance: '2.0 km', time: '6 min', coords: [12.7115, 77.826] },
+      { name: 'Sri Chaitanya School', distance: '5.3 km', time: '14 min', coords: [12.7225, 77.812] },
+      { name: 'Natural Nursery & Primary School', distance: '7.6 km', time: '16 min', coords: [12.7445, 77.818] },
+      { name: 'The Ashok Leyland School', distance: '10.3 km', time: '26 min', coords: [12.7255, 77.875] },
     ],
   },
   {
@@ -28,10 +28,10 @@ const NEARBY_CATEGORIES = [
     filterLabel: 'Hospitals',
     title: 'Hospitals & Healthcare',
     items: [
-      { name: 'Government Hospital, Hosur', distance: '2.4 km', time: '6 min' },
-      { name: 'Kauvery Hospital', distance: '4.5 km', time: '12 min' },
-      { name: 'Gunam Super Speciality Hospital', distance: '4.6 km', time: '12 min' },
-      { name: 'Malar Hospital', distance: '5.3 km', time: '15 min' },
+      { name: 'Government Hospital, Hosur', distance: '2.4 km', time: '6 min', coords: [12.7172, 77.8425] },
+      { name: 'Kauvery Hospital', distance: '4.5 km', time: '12 min', coords: [12.7285, 77.8245] },
+      { name: 'Gunam Super Speciality Hospital', distance: '4.6 km', time: '12 min', coords: [12.7296, 77.8242] },
+      { name: 'Malar Hospital', distance: '5.3 km', time: '15 min', coords: [12.735, 77.828] },
     ],
   },
   {
@@ -39,8 +39,8 @@ const NEARBY_CATEGORIES = [
     filterLabel: 'Transit',
     title: 'Transportation & Connectivity',
     items: [
-      { name: 'Hosur Railway Station', distance: '4.6 km', time: '13 min' },
-      { name: 'Hosur Main Bus Stand', distance: '6.5 km', time: '14 min' },
+      { name: 'Hosur Railway Station', distance: '4.6 km', time: '13 min', coords: [12.7184, 77.8229] },
+      { name: 'Hosur Main Bus Stand', distance: '6.5 km', time: '14 min', coords: [12.7352, 77.8274] },
     ],
   },
   {
@@ -48,9 +48,9 @@ const NEARBY_CATEGORIES = [
     filterLabel: 'Shopping',
     title: 'Markets & Shopping',
     items: [
-      { name: 'Uzhavar Sandhai', distance: '4.0 km', time: '11 min' },
-      { name: 'M.G.R Marketplace', distance: '4.5 km', time: '13 min' },
-      { name: 'Smart Bazaar', distance: '7.0 km', time: '15 min' },
+      { name: 'Uzhavar Sandhai', distance: '4.0 km', time: '11 min', coords: [12.731, 77.8315] },
+      { name: 'M.G.R Marketplace', distance: '4.5 km', time: '13 min', coords: [12.7385, 77.8265] },
+      { name: 'Smart Bazaar', distance: '7.0 km', time: '15 min', coords: [12.742, 77.8335] },
     ],
   },
 ];
@@ -90,11 +90,38 @@ export default function LocationAndFaqs() {
   const [openFaq, setOpenFaq] = useState(0);
   const [activeCategory, setActiveCategory] = useState('All');
 
-  const totalPlaces = NEARBY_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
-  const visibleCategories =
-    activeCategory === 'All'
-      ? NEARBY_CATEGORIES
-      : NEARBY_CATEGORIES.filter((cat) => cat.filterLabel === activeCategory);
+  const allPlaces = useMemo(
+    () =>
+      NEARBY_CATEGORIES.flatMap((cat) =>
+        cat.items.map((item) => ({ ...item, category: cat.filterLabel }))
+      ),
+    []
+  );
+
+  const visiblePlaces = useMemo(
+    () =>
+      activeCategory === 'All'
+        ? allPlaces
+        : allPlaces.filter((place) => place.category === activeCategory),
+    [activeCategory, allPlaces]
+  );
+
+  const [selectedPlace, setSelectedPlace] = useState(() => allPlaces[0]);
+
+  const activePlace = visiblePlaces.some((p) => p.name === selectedPlace?.name)
+    ? selectedPlace
+    : visiblePlaces[0];
+
+  function handleCategoryChange(nextCategory) {
+    setActiveCategory(nextCategory);
+    const nextList =
+      nextCategory === 'All'
+        ? allPlaces
+        : allPlaces.filter((place) => place.category === nextCategory);
+    if (nextList[0]) {
+      setSelectedPlace(nextList[0]);
+    }
+  }
 
   return (
     <>
@@ -202,14 +229,14 @@ export default function LocationAndFaqs() {
                   type="button"
                   role="tab"
                   aria-selected={activeCategory === 'All'}
-                  onClick={() => setActiveCategory('All')}
+                  onClick={() => handleCategoryChange('All')}
                   className={`px-4 py-2 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                     activeCategory === 'All'
                       ? 'bg-[#091B13] text-[#FCFBF8] border-[#091B13]'
                       : 'bg-[#FCFBF8] text-[#0C2318] border-[#0C2318]/15 hover:border-[#C4A464]'
                   }`}
                 >
-                  All ({totalPlaces})
+                  All ({allPlaces.length})
                 </button>
                 {NEARBY_CATEGORIES.map((cat) => {
                   const isActive = activeCategory === cat.filterLabel;
@@ -219,7 +246,7 @@ export default function LocationAndFaqs() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      onClick={() => setActiveCategory(cat.filterLabel)}
+                      onClick={() => handleCategoryChange(cat.filterLabel)}
                       className={`px-4 py-2 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-[#091B13] text-[#FCFBF8] border-[#091B13]'
@@ -232,70 +259,84 @@ export default function LocationAndFaqs() {
                 })}
               </div>
               <span className="text-[11px] text-[#2A4A3B]/80">
-                Click any destination for live Google Maps directions from Green Hills
+                Select any destination to preview route from Green Hills
               </span>
             </div>
 
-            <div className={`grid gap-6 ${activeCategory === 'All' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
-              {visibleCategories.map((group, groupIdx) => (
-                <motion.div
-                  key={group.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: groupIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="rounded-[3px] border border-[#0C2318]/15 bg-[#FCFBF8] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,35,24,0.06)] transition-all duration-300 overflow-hidden flex flex-col"
-                >
-                  <div className="px-6 py-4 bg-[#091B13] text-[#FCFBF8] border-b border-[#C4A464]/35 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[10.5px] font-semibold tracking-[0.2em] text-[#C4A464]">
-                        {group.num}
-                      </span>
-                      <h4 className="m-0 font-serif font-normal text-xl text-[#FCFBF8]">
-                        {group.title}
-                      </h4>
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DEC48D]/85">
-                      Directions &amp; Drive Time
-                    </span>
-                  </div>
+            {/* Split Interactive Connectivity List + Live Route Map */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Left: Clickable Places List */}
+              <div className="lg:col-span-5 rounded-[3px] border border-[#0C2318]/15 bg-[#FCFBF8] overflow-hidden flex flex-col">
+                <div className="px-5 py-3.5 bg-[#091B13] text-[#FCFBF8] border-b border-[#C4A464]/35 flex items-center justify-between gap-3">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#DEC48D]">
+                    {activeCategory === 'All' ? 'All Nearby Destinations' : activeCategory}
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FCFBF8]/75">
+                    {visiblePlaces.length} Places
+                  </span>
+                </div>
 
-                  <div className="px-6 py-2 flex-1">
-                    {group.items.map((item, idx) => (
-                      <a
+                <div className="p-2.5 space-y-1.5 max-h-[410px] overflow-y-auto gh-scrollbar">
+                  {visiblePlaces.map((item) => {
+                    const isSelected = activePlace?.name === item.name;
+                    return (
+                      <button
                         key={item.name}
-                        href={getDirectionsUrl(item.name)}
-                        target="_blank"
-                        rel="noreferrer"
-                        title={`Get Google Maps directions from Green Hills to ${item.name}`}
-                        className={`group py-3.5 -mx-3 px-3 rounded-[2px] flex items-center justify-between gap-4 no-underline hover:bg-[#F6F2EA]/75 transition-colors ${
-                          idx < group.items.length - 1 ? 'border-b border-[#0C2318]/10' : ''
+                        type="button"
+                        onClick={() => setSelectedPlace(item)}
+                        className={`w-full text-left px-3.5 py-3 rounded-[2px] border flex items-center justify-between gap-3 cursor-pointer transition-all ${
+                          isSelected
+                            ? 'bg-[#F6F2EA] border-[#C4A464] shadow-[0_4px_14px_rgba(12,35,24,0.06)]'
+                            : 'bg-transparent border-transparent hover:bg-[#F6F2EA]/60 hover:border-[#0C2318]/10'
                         }`}
                       >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-sm font-medium text-[#0C2318] group-hover:text-[#8E6F36] transition-colors truncate">
-                            {item.name}
-                          </span>
-                          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#8E6F36] opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                            Directions <ArrowUpRight />
-                          </span>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                              isSelected ? 'bg-[#091B13] ring-2 ring-[#C4A464]' : 'bg-[#C4A464]/60'
+                            }`}
+                          />
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-[#0C2318] truncate">
+                              {item.name}
+                            </div>
+                            {activeCategory === 'All' && (
+                              <div className="text-[10px] uppercase tracking-[0.16em] text-[#8E6F36] mt-0.5">
+                                {item.category}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2.5 shrink-0">
+
+                        <div className="flex items-center gap-2 shrink-0">
                           <span className="text-xs font-medium text-[#2A4A3B] tabular-nums">
                             {item.distance}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#F6F2EA] border border-[#C4A464]/40 group-hover:border-[#C4A464] text-[10.5px] font-semibold uppercase tracking-wider text-[#8E6F36] tabular-nums transition-colors">
+                          <span
+                            className={`px-2 py-0.5 rounded-[2px] text-[10px] font-semibold uppercase tracking-wider tabular-nums border ${
+                              isSelected
+                                ? 'bg-[#091B13] text-[#DEC48D] border-[#091B13]'
+                                : 'bg-[#F6F2EA] text-[#8E6F36] border-[#C4A464]/40'
+                            }`}
+                          >
                             {item.time}
-                            <span className="sm:hidden">
-                              <ArrowUpRight />
-                            </span>
                           </span>
                         </div>
-                      </a>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right: Interactive Route Map */}
+              <div className="lg:col-span-7">
+                <ConnectivityMap
+                  places={visiblePlaces}
+                  selectedPlace={activePlace}
+                  onSelectPlace={setSelectedPlace}
+                  getDirectionsUrl={getDirectionsUrl}
+                />
+              </div>
             </div>
           </div>
         </div>
